@@ -6,19 +6,18 @@ import PackageDescription
 let package = Package(
     name: "ReactiveData",
     platforms: [
-           .iOS(.v13) 
+           .iOS(.v13)
        ],
     products: [
-        // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
             name: "ReactiveData",
             targets: ["ReactiveData"]),
     ],
     targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
         .target(
             name: "ReactiveData"),
-
+        .testTarget(
+            name: "ReactiveDataTests",
+            dependencies: ["ReactiveData"]),
     ]
 )
